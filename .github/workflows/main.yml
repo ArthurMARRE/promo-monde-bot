@@ -1,0 +1,21 @@
+name: Surveillance Promo Le Monde
+on:
+  schedule:
+    # S'exécute tous les jours à 09:00 UTC
+    - cron: '0 9 * * *' 
+  workflow_dispatch: # Permet toujours de le lancer à la main pour tester
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Installer les outils
+        run: pip install requests beautifulsoup4
+      - name: Lancer le script
+        run: python bot.py
